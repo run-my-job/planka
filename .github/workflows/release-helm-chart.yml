@@ -1,12 +1,6 @@
 name: Release Charts
 
-on:
-  push:
-    paths:
-      - "charts/**"
-    branches:
-      - master
-
+on: push
 jobs:
   release-helm-chart:
     # depending on default permission settings for your org (contents being read-only or read-write for workloads), you will have to add permissions
@@ -14,7 +8,7 @@ jobs:
     permissions:
       contents: write
 
-    runs-on: self-hosted
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout repository

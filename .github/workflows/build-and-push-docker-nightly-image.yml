@@ -1,18 +1,10 @@
 name: Build and Push Docker Nightly Image
 
-on:
-  push:
-    paths-ignore:
-      - '.github/**'
-      - 'charts/**'
-      - 'docker-*.yml'
-      - '*.md'
-    branches: [master]
-  workflow_dispatch:
+on: push
 
 jobs:
   build-and-push-docker-nightly-image:
-    runs-on: self-hosted
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout repository
